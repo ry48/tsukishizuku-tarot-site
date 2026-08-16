@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数秘×タロット 復縁鑑定 | 月雫</title>
+<style>
+  :root{
+    --bg:#0b0b18;
+    --bg2:#14142a;
+    --card:#1b1b34;
+    --gold:#d4af7a;
+    --text:#f1eefc;
+    --sub:#b8b3d6;
+    --line:#33325a;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Hiragino Mincho ProN","Hiragino Sans","Yu Mincho",serif;
+    background:radial-gradient(ellipse at top, var(--bg2), var(--bg));
+    color:var(--text);
+    min-height:100vh;
+    line-height:1.9;
+  }
+  .wrap{
+    max-width:620px;
+    margin:0 auto;
+    padding:48px 20px 80px;
+  }
+  .hero{
+    text-align:center;
+    margin-bottom:44px;
+  }
+  .hero .moon{
+    font-size:2.4em;
+    margin-bottom:8px;
+  }
+  .hero h1{
+    font-size:1.5em;
+    letter-spacing:0.08em;
+    margin:0 0 10px;
+    font-weight:500;
+  }
+  .hero p{
+    color:var(--sub);
+    font-size:0.92em;
+    margin:0;
+    letter-spacing:0.03em;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:32px 26px;
+    margin-bottom:28px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.35);
+  }
+  .card h2{
+    font-size:1.05em;
+    font-weight:500;
+    margin:0 0 18px;
+    color:var(--gold);
+    letter-spacing:0.05em;
+  }
+  label{
+    display:block;
+    font-size:0.85em;
+    color:var(--sub);
+    margin-bottom:8px;
+  }
+  input[type="date"]{
+    width:100%;
+    padding:14px 16px;
+    border-radius:10px;
+    border:1px solid var(--line);
+    background:#0f0f24;
+    color:var(--text);
+    font-size:1em;
+    font-family:inherit;
+  }
+  button{
+    width:100%;
+    margin-top:20px;
+    padding:15px;
+    border-radius:10px;
+    border:none;
+    background:linear-gradient(135deg,var(--gold),#b8935a);
+    color:#1b1408;
+    font-size:1em;
+    letter-spacing:0.08em;
+    font-weight:600;
+    cursor:pointer;
+    font-family:inherit;
+  }
+  button:active{opacity:0.85;}
+  .result{
+    display:none;
+    animation:fade 0.6s ease;
+  }
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  .number-badge{
+    width:44px;height:44px;
+    border-radius:50%;
+    border:1px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.1em;
+    color:var(--gold);
+    margin:0 auto 20px;
+  }
+  .tarot-visual{
+    width:150px;
+    height:230px;
+    margin:0 auto 20px;
+    border-radius:14px;
+    border:1.5px solid var(--gold);
+    background:linear-gradient(160deg,#20203e,#12122a);
+    box-shadow:0 12px 28px rgba(0,0,0,0.5), inset 0 0 0 5px rgba(212,175,122,0.08);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 10px;
+    position:relative;
+  }
+  .tarot-visual .roman{
+    color:var(--gold);
+    font-size:0.85em;
+    letter-spacing:0.15em;
+  }
+  .tarot-visual .icon{
+    width:70px;
+    height:70px;
+    color:var(--gold);
+  }
+  .tarot-visual .icon svg{width:100%;height:100%;}
+  .tarot-visual .tname{
+    color:var(--text);
+    font-size:0.92em;
+    letter-spacing:0.06em;
+    text-align:center;
+  }
+  .tarot-visual.classic{
+    border-color:#8a6d3b;
+    background:linear-gradient(160deg,#1c1712,#0d0a08);
+    box-shadow:0 12px 28px rgba(0,0,0,0.5), inset 0 0 0 5px rgba(138,109,59,0.1);
+  }
+  .tarot-visual.classic .roman,
+  .tarot-visual.classic .icon{
+    color:#c9a15a;
+  }
+  .result .cardname{
+    text-align:center;
+    color:var(--sub);
+    font-size:0.8em;
+    margin-bottom:18px;
+    letter-spacing:0.03em;
+  }
+  .result .message{
+    font-size:0.98em;
+    text-align:left;
+  }
+  .cta{
+    text-align:center;
+  }
+  .cta p{
+    color:var(--sub);
+    font-size:0.85em;
+    margin-bottom:16px;
+  }
+  .cta a.line-btn{
+    display:inline-block;
+    width:100%;
+    padding:16px;
+    border-radius:10px;
+    background:#06C755;
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+    letter-spacing:0.05em;
+    font-size:1em;
+  }
+  .note{
+    text-align:center;
+    color:var(--sub);
+    font-size:0.78em;
+    margin-top:20px;
+    line-height:1.8;
+  }
+  .footer{
+    text-align:center;
+    color:var(--sub);
+    font-size:0.78em;
+    margin-top:40px;
+    opacity:0.7;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="moon">🌙</div>
+    <h1>数秘×タロット　復縁鑑定</h1>
+    <p>生まれた日の数字が、あなたの復縁の流れを映し出します</p>
+  </div>
+
+  <div class="card">
+    <h2>あなたの生年月日</h2>
+    <label for="birthdate">生年月日を入力してください</label>
+    <input type="date" id="birthdate">
+    <button onclick="diagnose()">数字を導く</button>
+  </div>
+
+  <div class="card result" id="resultCard">
+    <div class="number-badge" id="numBadge">-</div>
+    <div class="tarot-visual" id="tarotVisual">
+      <div class="roman" id="tarotRoman">-</div>
+      <div class="icon" id="tarotIcon"></div>
+      <div class="tname" id="tarotName">-</div>
+    </div>
+    <div class="message" id="message"></div>
+  </div>
+
+  <div class="card">
+    <h2>今日の一枚　ワンオラクル</h2>
+    <p style="color:var(--sub);font-size:0.85em;margin:0 0 4px;">今日のあなたの心に寄り添う、一枚のカードです</p>
+    <button onclick="showDailyCard()">今日の一枚を見る</button>
+  </div>
+
+  <div class="card result" id="dailyResult">
+    <div class="tarot-visual classic">
+      <div class="roman" id="dailyRoman">-</div>
+      <div class="icon" id="dailyIcon"></div>
+      <div class="tname" id="dailyName">-</div>
+    </div>
+    <div class="message" id="dailyMessage"></div>
+  </div>
+
+  <div class="card cta">
+    <p>数字の奥にある、あなたとあの人の物語。<br>続きは個別の鑑定で、丁寧にお伝えします。</p>
+    <a class="line-btn" href="https://lin.ee/8iLYl0u" target="_blank" rel="noopener">LINEで鑑定を申し込む</a>
+  </div>
+
+  <p class="note">入力された生年月日は、この画面の中だけで計算されます。<br>どこにも送信・保存はされません。</p>
+
+  <div class="footer">月雫 - Tsukishizuku</div>
+
+</div>
+
+<script>
+/* 子猫ベースのカードイラスト生成 */
+function cat(prop, earsOverride){
+  const ears = earsOverride || '<path d="M30 50l3-14 9 8M70 50l-3-14-9 8"/>';
+  return '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'
+    + prop
+    + ears
+    + '<path d="M30 55c-2-4 0-7 3-6l5 4c7-3 15-3 22 0l5-4c3-1 5 2 3 6 2 9-4 19-19 19s-21-10-19-19z"/>'
+    + '<circle cx="42" cy="60" r="2.3" fill="currentColor" stroke="none"/>'
+    + '<circle cx="58" cy="60" r="2.3" fill="currentColor" stroke="none"/>'
+    + '<path d="M47 67q3 2.5 6 0"/>'
+    + '<line x1="16" y1="57" x2="30" y2="60"/><line x1="16" y1="65" x2="30" y2="64"/>'
+    + '<line x1="70" y1="60" x2="84" y2="57"/><line x1="70" y1="64" x2="84" y2="65"/>'
+    + '</svg>';
+}
+
+const ICONS = {
+  magician: cat('<path d="M38 22c-6 0-6 8 0 8s8-8 12-8 6 8 0 8-6-8-12-8z"/>'),
+  priestess: cat('<path d="M46 14a7 7 0 1 0 8 0 8 8 0 0 1 -8 0z" fill="currentColor" stroke="none"/><line x1="28" y1="16" x2="28" y2="34"/><line x1="72" y1="16" x2="72" y2="34"/>'),
+  empress: cat('<path d="M35 30l5-14 10 8 10-8 5 14z"/>'),
+  emperor: cat('', '<path d="M34 46c-5-6-5-16 1-19M66 46c5-6 5-16-1-19"/>'),
+  hierophant: cat('<line x1="35" y1="28" x2="55" y2="10"/><circle cx="35" cy="28" r="4"/><line x1="40" y1="8" x2="60" y2="28"/><circle cx="60" cy="28" r="4"/>'),
+  lovers: cat('<path d="M50 30c-8-10-22-4-22 6 0 9 11 13 22 19 11-6 22-10 22-19 0-10-14-16-22-6z" fill="currentColor" stroke="none"/>'),
+  chariot: cat('<circle cx="50" cy="18" r="9"/><line x1="50" y1="9" x2="50" y2="27"/><line x1="41" y1="18" x2="59" y2="18"/>'),
+  strength: cat('<path d="M40 15c-6 0-6 8 0 8s7-8 10-8 6 8 0 8-4-8-10-8z"/>'),
+  hermit: cat('<line x1="50" y1="5" x2="50" y2="13"/><rect x="42" y="13" width="16" height="14" rx="3"/><circle cx="50" cy="20" r="2" fill="currentColor" stroke="none"/>')
+};
+
+const ICONS2 = {
+  fool: cat('<path d="M50 10l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z" fill="currentColor" stroke="none"/>'),
+  wheel: cat('<circle cx="50" cy="17" r="9"/><circle cx="50" cy="8" r="1.8" fill="currentColor" stroke="none"/><circle cx="50" cy="26" r="1.8" fill="currentColor" stroke="none"/><circle cx="41" cy="17" r="1.8" fill="currentColor" stroke="none"/><circle cx="59" cy="17" r="1.8" fill="currentColor" stroke="none"/>'),
+  justice: cat('<line x1="50" y1="5" x2="50" y2="25"/><line x1="35" y1="13" x2="65" y2="13"/><path d="M35 13l-6 9a6 5 0 0 0 12 0z"/><path d="M65 13l-6 9a6 5 0 0 0 12 0z"/>'),
+  hanged: cat('<line x1="36" y1="6" x2="64" y2="6"/><line x1="50" y1="6" x2="50" y2="24"/>'),
+  death: cat('<line x1="50" y1="28" x2="50" y2="14"/><path d="M50 20c0-8 8-10 8-16-6 2-8 8-8 16z"/>'),
+  temperance: cat('<path d="M40 10v14M60 10v14M40 20c6-6 14 6 20 0"/>'),
+  devil: cat('', '<path d="M33 47c-6-4-6-16 1-20M67 47c6-4 6-16-1-20"/>'),
+  tower: cat('<path d="M50 4l-6 12h8l-6 12"/>'),
+  star: cat('<path d="M50 4l4 10h11l-9 7 4 11-10-7-10 7 4-11-9-7h11z" stroke-linejoin="round"/>'),
+  moon: cat('<path d="M56 8a11 11 0 1 0 0 20 13 13 0 0 1 0-20z" fill="currentColor" stroke="none"/>'),
+  sun: cat('<circle cx="50" cy="16" r="7" fill="currentColor" stroke="none"/><line x1="50" y1="3" x2="50" y2="7"/><line x1="35" y1="16" x2="39" y2="16"/><line x1="61" y1="16" x2="65" y2="16"/><line x1="40" y1="6" x2="43" y2="9"/><line x1="60" y1="6" x2="57" y2="9"/>'),
+  judgement: cat('<line x1="50" y1="8" x2="50" y2="24"/><line x1="42" y1="16" x2="50" y2="8"/><line x1="58" y1="16" x2="50" y2="8"/>'),
+  world: cat('<ellipse cx="50" cy="16" rx="14" ry="9"/>')
+};
+
+const DATA = {
+  1:{roman:"I", name:"魔術師", icon:ICONS.magician, cards:"魔術師・運命の輪・太陽", text:"行動を起こせば、流れが動く数字です。<br>連絡のタイミングとして、今は悪くない時期。<br>迷っているなら、動いてみることで見えてくるものがあります。"},
+  2:{roman:"II", name:"女教皇", icon:ICONS.priestess, cards:"女教皇・月・審判", text:"直感を信じてほしい数字です。<br>言葉にしなくても、伝わるものがあります。<br>今は焦らず、心の声に耳を澄ませる時期。"},
+  3:{roman:"III", name:"女帝", icon:ICONS.empress, cards:"女帝・世界・星", text:"愛情が育つ時期を示す数字です。<br>優しさが、少しずつ関係を温めていきます。<br>希望を持って進んで大丈夫な流れです。"},
+  4:{roman:"IV", name:"皇帝", icon:ICONS.emperor, cards:"皇帝・死神・ペンタクル系", text:"相手が誠実に向き合おうとしている時期です。<br>安定を求める気持ちが、その奥にあります。<br>一度終わりに見えても、そこから新しく始まることがあります。"},
+  5:{roman:"V", name:"教皇", icon:ICONS.hierophant, cards:"教皇・節制", text:"信頼関係を取り戻せる兆しがある数字です。<br>じっくり向き合う時期に入っています。<br>バランスの取れた心地よい関係へ、少しずつ近づいていきます。"},
+  6:{roman:"VI", name:"恋人", icon:ICONS.lovers, cards:"恋人・カップ系", text:"良縁と、気持ちの一致を示す数字です。<br>復縁のチャンスが、近づいています。<br>強く惹かれる気持ちがあるなら、それは執着ではなく大切な合図です。"},
+  7:{roman:"VII", name:"戦車", icon:ICONS.chariot, cards:"戦車・隠者", text:"前に進む力強さを持つ数字です。<br>行動すれば、結果が出やすい時期。<br>一人の時間が、気持ちを整理させてくれます。答えはもうすぐです。"},
+  8:{roman:"VIII", name:"力", icon:ICONS.strength, cards:"力・星", text:"優しさと強さで、関係を支えられる数字です。<br>忍耐が、実を結ぶ時期に入っています。<br>今は疲れを感じていても、その先には希望があります。"},
+  9:{roman:"IX", name:"隠者", icon:ICONS.hermit, cards:"隠者・月・審判", text:"過去の清算と、再会の兆しを併せ持つ数字です。<br>心の整理がついた時、静かに流れが動き始めます。<br>答えは、もうすぐ近くにあります。"},
+  11:{roman:"II", name:"女教皇（高次）", icon:ICONS.priestess, cards:"女教皇（高次）・審判（高次）・星", text:"魂のつながりを示す、特別な数字です。<br>運命的な巡り合わせの兆しがあります。<br>見えない導きを信じて、進んでいい時期です。"},
+  22:{roman:"IV", name:"皇帝（高次）", icon:ICONS.emperor, cards:"皇帝（高次）・死神（再構築）・世界", text:"大きな器のパートナーシップを示す数字です。<br>関係が、現実の形に育っていく兆しがあります。<br>焦らず、着実に積み上げていく時期です。"}
+};
+
+function reduce(n){
+  while(n > 9 && n !== 11 && n !== 22){
+    n = String(n).split("").reduce((a,b)=>a+parseInt(b,10),0);
+  }
+  return n;
+}
+
+function diagnose(){
+  const val = document.getElementById("birthdate").value;
+  if(!val){
+    alert("生年月日を選択してください");
+    return;
+  }
+  const [y,m,d] = val.split("-").map(s=>parseInt(s,10));
+  const digits = (String(y)+String(m)+String(d)).split("").reduce((a,b)=>a+parseInt(b,10),0);
+  const num = reduce(digits);
+
+  const info = DATA[num];
+  document.getElementById("numBadge").textContent = num;
+  document.getElementById("tarotRoman").textContent = info.roman;
+  document.getElementById("tarotIcon").innerHTML = info.icon;
+  document.getElementById("tarotName").textContent = info.name;
+  document.getElementById("message").innerHTML = info.text;
+  document.getElementById("resultCard").style.display = "block";
+  document.getElementById("resultCard").scrollIntoView({behavior:"smooth", block:"center"});
+}
+
+/* ===== 今日の一枚 ワンオラクル（大人風・ライダース版） ===== */
+function figure(prop){
+  return '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">'
+    + prop
+    + '<circle cx="50" cy="38" r="7"/>'
+    + '<path d="M43 45 L33 88 L67 88 L57 45 Z"/>'
+    + '<line x1="50" y1="47" x2="50" y2="68"/>'
+    + '</svg>';
+}
+
+const CLASSIC = {
+  fool: figure('<path d="M50 4l2 5h5l-4 3 1 5-4-3-4 3 1-5-4-3h5z" fill="currentColor" stroke="none"/>'),
+  magician: figure('<path d="M40 15c-5 0-5 6 0 6s6-6 10-6 5 6 0 6-5-6-10-6z"/>'),
+  priestess: figure('<path d="M46 10a6 6 0 1 0 6 0 7 7 0 0 1 -6 0z" fill="currentColor" stroke="none"/>'),
+  empress: figure('<path d="M40 20l3-10 7 6 7-6 3 10z"/>'),
+  emperor: figure('<path d="M42 20c-4-3-4-10 0-12M58 20c4-3 4-10 0-12"/>'),
+  hierophant: figure('<line x1="40" y1="20" x2="52" y2="8"/><circle cx="40" cy="20" r="3"/><line x1="44" y1="6" x2="56" y2="18"/><circle cx="56" cy="18" r="3"/>'),
+  lovers: figure('<path d="M50 20c-5-6-14-3-14 3 0 6 7 8 14 13 7-5 14-7 14-13 0-6-9-9-14-3z" fill="currentColor" stroke="none"/>'),
+  chariot: figure('<circle cx="50" cy="14" r="7"/><line x1="50" y1="7" x2="50" y2="21"/><line x1="43" y1="14" x2="57" y2="14"/>'),
+  strength: figure('<path d="M42 16c-5 0-5 6 0 6s5-6 8-6 5 6 0 6-3-6-8-6z"/>'),
+  hermit: figure('<line x1="50" y1="2" x2="50" y2="8"/><rect x="44" y="8" width="12" height="11" rx="2"/><circle cx="50" cy="13" r="1.5" fill="currentColor" stroke="none"/>'),
+  wheel: figure('<circle cx="50" cy="14" r="8"/><circle cx="50" cy="6" r="1.5" fill="currentColor" stroke="none"/><circle cx="50" cy="22" r="1.5" fill="currentColor" stroke="none"/><circle cx="42" cy="14" r="1.5" fill="currentColor" stroke="none"/><circle cx="58" cy="14" r="1.5" fill="currentColor" stroke="none"/>'),
+  justice: figure('<line x1="50" y1="2" x2="50" y2="18"/><line x1="38" y1="8" x2="62" y2="8"/><path d="M38 8l-5 8a5 4 0 0 0 10 0z"/><path d="M62 8l-5 8a5 4 0 0 0 10 0z"/>'),
+  hanged: figure('<line x1="38" y1="4" x2="62" y2="4"/><line x1="50" y1="4" x2="50" y2="18"/>'),
+  death: figure('<line x1="50" y1="20" x2="50" y2="10"/><path d="M50 14c0-6 6-7 6-11-4 1-6 5-6 11z"/>'),
+  temperance: figure('<path d="M42 6v10M58 6v10M42 12c4-4 10 4 16 0"/>'),
+  devil: figure('<path d="M44 32c-4-2-4-8 0-10M56 32c4-2 4-8 0-10"/>'),
+  tower: figure('<path d="M50 2l-4 8h6l-4 8"/>'),
+  star: figure('<path d="M50 2l3 8h8l-6 5 2 8-7-5-7 5 2-8-6-5h8z" stroke-linejoin="round"/>'),
+  moon: figure('<path d="M55 4a8 8 0 1 0 0 16 9 9 0 0 1 0-16z" fill="currentColor" stroke="none"/>'),
+  sun: figure('<circle cx="50" cy="12" r="5" fill="currentColor" stroke="none"/><line x1="50" y1="2" x2="50" y2="5"/><line x1="38" y1="12" x2="41" y2="12"/><line x1="59" y1="12" x2="62" y2="12"/><line x1="42" y1="4" x2="44" y2="6"/><line x1="58" y1="4" x2="56" y2="6"/>'),
+  judgement: figure('<line x1="50" y1="4" x2="50" y2="18"/><line x1="43" y1="10" x2="50" y2="4"/><line x1="57" y1="10" x2="50" y2="4"/>'),
+  world: figure('<ellipse cx="50" cy="12" rx="10" ry="7"/>')
+};
+
+const DECK = [
+  {roman:"0", name:"愚者", icon:CLASSIC.fool, text:"今日は、型にとらわれず動いてみていい日です。<br>完璧な準備がなくても、一歩を踏み出す勇気が、あなたを守ります。"},
+  {roman:"I", name:"魔術師", icon:CLASSIC.magician, text:"今のあなたには、望みを形にする力があります。<br>迷っている時間があるなら、小さく動いてみてください。"},
+  {roman:"II", name:"女教皇", icon:CLASSIC.priestess, text:"言葉にできない予感を、今日は信じてあげてください。<br>静かな直感の中に、もう答えはあります。"},
+  {roman:"III", name:"女帝", icon:CLASSIC.empress, text:"今日のあなたは、与える力に満ちています。<br>自分を大切にすることが、そのまま彼/彼女を想う力にもなります。"},
+  {roman:"IV", name:"皇帝", icon:CLASSIC.emperor, text:"揺るがない軸を持てる日です。<br>不安なときほど、自分の決断を信じてあげてください。"},
+  {roman:"V", name:"教皇", icon:CLASSIC.hierophant, text:"誰かの言葉に、素直に耳を傾けたくなる日です。<br>信頼は、焦らず積み重ねるものだと思い出してください。"},
+  {roman:"VI", name:"恋人", icon:CLASSIC.lovers, text:"心が求めているものが、はっきり見えてくる日です。<br>彼/彼女への気持ち、今日は素直に感じてみてください。"},
+  {roman:"VII", name:"戦車", icon:CLASSIC.chariot, text:"迷いより、前へ進む力の方が強い日です。<br>結果を焦らず、まず動くことを選んでください。"},
+  {roman:"VIII", name:"力", icon:CLASSIC.strength, text:"強さとは、我慢することだけではありません。<br>優しさを持ったまま踏ん張れる、それも立派な強さです。"},
+  {roman:"IX", name:"隠者", icon:CLASSIC.hermit, text:"今日は、一人の時間が心を整えてくれます。<br>誰かに合わせるより、自分の内側に耳を澄ませてください。"},
+  {roman:"X", name:"運命の輪", icon:CLASSIC.wheel, text:"流れが変わる気配のある日です。<br>タイミングは、思っているより近くまで来ています。"},
+  {roman:"XI", name:"正義", icon:CLASSIC.justice, text:"感情より、まず事実を見つめたい日です。<br>公平な目で見れば、心はきっと軽くなります。"},
+  {roman:"XII", name:"吊るされた男", icon:CLASSIC.hanged, text:"今は動けない時期に見えても、これは足踏みではなく<br>「意味のある準備期間」という兆しです。もうすぐ動けます。"},
+  {roman:"XIII", name:"死神", icon:CLASSIC.death, text:"何かが終わるように感じても、これは喪失ではなく<br>「新しい形で始まる」という兆しです。恐れなくて大丈夫です。"},
+  {roman:"XIV", name:"節制", icon:CLASSIC.temperance, text:"バランスを取り戻したい日です。<br>頑張りすぎた分、今日は少し力を抜いてあげてください。"},
+  {roman:"XV", name:"悪魔", icon:CLASSIC.devil, text:"強く惹かれる気持ちがあっても、これは弱さではなく<br>「それだけ本気だった」という証です。責めなくていいです。"},
+  {roman:"XVI", name:"塔", icon:CLASSIC.tower, text:"予想外のことが起きても、これは崩壊ではなく<br>「必要な再構築」という兆しです。この先はきっと軽くなります。"},
+  {roman:"XVII", name:"星", icon:CLASSIC.star, text:"今日は、希望を持っていい日です。<br>疲れていても、その先にはちゃんと光があります。"},
+  {roman:"XVIII", name:"月", icon:CLASSIC.moon, text:"気持ちがまだはっきりしなくても、それは混乱ではなく<br>「答えが育っている途中」という時間です。焦らなくて大丈夫。"},
+  {roman:"XIX", name:"太陽", icon:CLASSIC.sun, text:"今日は、素直な気持ちがそのまま伝わる日です。<br>無理に飾らず、そのままのあなたでいてください。"},
+  {roman:"XX", name:"審判", icon:CLASSIC.judgement, text:"過去を振り返りたくなる日です。<br>それは後悔ではなく、次に進むための整理です。"},
+  {roman:"XXI", name:"世界", icon:CLASSIC.world, text:"何かが一区切りつく日です。<br>ここまで頑張った自分を、今日はちゃんと認めてあげてください。"}
+];
+
+function todaySeedIndex(max){
+  const t = new Date();
+  const dateStr = t.getFullYear()+"-"+(t.getMonth()+1)+"-"+t.getDate();
+  let hash = 0;
+  for(let i=0;i<dateStr.length;i++){ hash = (hash*31 + dateStr.charCodeAt(i)) >>> 0; }
+  return hash % max;
+}
+
+function showDailyCard(){
+  const card = DECK[todaySeedIndex(DECK.length)];
+  document.getElementById("dailyRoman").textContent = card.roman;
+  document.getElementById("dailyIcon").innerHTML = card.icon;
+  document.getElementById("dailyName").textContent = card.name;
+  document.getElementById("dailyMessage").innerHTML = card.text;
+  document.getElementById("dailyResult").style.display = "block";
+  document.getElementById("dailyResult").scrollIntoView({behavior:"smooth", block:"center"});
+}
+</script>
+
+</body>
+</html>
